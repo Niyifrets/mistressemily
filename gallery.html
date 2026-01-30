@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Goddess | Mistress Emily</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+    <img src="images/logo.png" alt="Goddess Logo" class="logo-icon">
+    <div class="logo-content">
+        <h1>GODDESS</h1>
+        <p>Mistress Emily</p>
+    </div>
+</div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Gallery Hero -->
+    <section class="hero gallery-hero">
+        <div class="hero-content">
+            <h2>My World</h2>
+            <p class="subtitle">Step Into My Domain</p>
+        </div>
+    </section>
+
+    <!-- Gallery Container -->
+    <main class="container">
+        <section class="gallery-section">
+            <p class="gallery-intro">
+                Explore images from my dungeon, private sessions, and the world of absolute control. All images are tastefully curated to showcase the artistry of domination.
+            </p>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Example Gallery Images (Replace with your own) -->
+                <!-- Copy and modify these img tags to add your own images -->
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Dungeon Setup" loading="lazy">
+                    <div class="gallery-caption">My Private Dungeon</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/2.jpg" alt="Mistress Portrait" loading="lazy">
+                    <div class="gallery-caption">Portrait Session</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/3.jpg" alt="Bondage Equipment" loading="lazy">
+                    <div class="gallery-caption">Equipment Collection</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/4.jpg" alt="Elegant Domination" loading="lazy">
+                    <div class="gallery-caption">Elegant Control</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/5.jpg" alt="Foot Worship" loading="lazy">
+                    <div class="gallery-caption">Foot Worship Session</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/6.jpg" alt="Mistress in Red" loading="lazy">
+                    <div class="gallery-caption">Crimson Elegance</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/7.jpg" alt="Mistress in Red" loading="lazy">
+                    <div class="gallery-caption">Crimson Elegance</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/8.jpg" alt="Mistress in Red" loading="lazy">
+                    <div class="gallery-caption">Crimson Elegance</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/9.jpg" alt="Mistress in Red" loading="lazy">
+                    <div class="gallery-caption">Crimson Elegance</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/10.jpg" alt="Mistress in Red" loading="lazy">
+                    <div class="gallery-caption">Crimson Elegance</div>
+                </div>
+            </div>
+
+            <!-- NEW: Image Guide Section -->
+            <section class="image-guide-section">
+                <h3>Visual Journey Guidelines</h3>
+                <p class="gallery-intro">To enhance the visual experience of this gallery, consider these aesthetic principles:</p>
+                
+                
+            <div class="cta-box">
+                <h3>Ready to Book?</h3>
+                <p>Contact me to arrange your private session or online experience.</p>
+                <a href="index.html#contact" class="btn-contact">Get in Touch</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Goddess - Mistress Emily. All rights reserved. | Discretion & Safety Guaranteed</p>
+        <p><a href="about.html">About</a> | <a href="faq.html">FAQ</a> | <a href="privacy.html">Privacy</a></p>
+    </footer>
+
+    <script>
+        // Simple gallery interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Toggle enlarged class
+                    this.classList.toggle('enlarged');
+                    
+                    // If image is enlarged, add overlay
+                    if (this.classList.contains('enlarged')) {
+                        const overlay = document.createElement('div');
+                        overlay.style.position = 'fixed';
+                        overlay.style.top = '0';
+                        overlay.style.left = '0';
+                        overlay.style.right = '0';
+                        overlay.style.bottom = '0';
+                        overlay.style.background = 'rgba(0,0,0,0.9)';
+                        overlay.style.zIndex = '9999';
+                        overlay.style.cursor = 'pointer';
+                        overlay.id = 'galleryOverlay';
+                        
+                        overlay.addEventListener('click', function() {
+                            item.classList.remove('enlarged');
+                            this.remove();
+                        });
+                        
+                        document.body.appendChild(overlay);
+                    } else {
+                        // Remove overlay if exists
+                        const overlay = document.getElementById('galleryOverlay');
+                        if (overlay) overlay.remove();
+                    }
+                });
+            });
+            
+            // Close enlarged image with escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const enlarged = document.querySelector('.gallery-item img.enlarged');
+                    if (enlarged) {
+                        enlarged.classList.remove('enlarged');
+                        const overlay = document.getElementById('galleryOverlay');
+                        if (overlay) overlay.remove();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
